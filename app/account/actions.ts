@@ -16,7 +16,7 @@ export async function saveProfileAction(formData: FormData) {
   const phone = String(formData.get("phone") ?? "").trim();
   const address = String(formData.get("address") ?? "").trim();
   if (name.length < 2 || phone.length < 8 || address.length < 8) redirect("/account?profileError=1");
-  await db`UPDATE neon_auth."user" SET name=${name}, updated_at=now() WHERE id=${user.id}`;
+  await db`UPDATE neon_auth."user" SET name=${name}, updatedAt=now() WHERE id=${user.id}`;
   await db`INSERT INTO public.customer_profiles (user_id, phone, address) VALUES (${user.id}, ${phone}, ${address}) ON CONFLICT (user_id) DO UPDATE SET phone=EXCLUDED.phone, address=EXCLUDED.address, updated_at=now()`;
   redirect("/account?profileSaved=1");
 }
