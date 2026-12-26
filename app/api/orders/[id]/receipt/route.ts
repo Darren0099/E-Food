@@ -43,5 +43,5 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   page.drawText("Status pembayaran: LUNAS", { x:48,y:y-28,size:10,font:bold });
   page.drawText("Terima kasih telah memesan di Dapur Ummi Kyana.", { x:48,y:y-62,size:10,font:regular });
   const bytes = await pdf.save();
-  return new NextResponse(bytes, { headers: { "Content-Type":"application/pdf", "Content-Disposition":`attachment; filename="kuitansi-${order.order_number}.pdf"`, "Cache-Control":"private, no-store" } });
+  return new NextResponse(Buffer.from(bytes), { headers: { "Content-Type":"application/pdf", "Content-Disposition":`attachment; filename="kuitansi-${order.order_number}.pdf"`, "Cache-Control":"private, no-store" } });
 }
