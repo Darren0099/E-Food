@@ -2,6 +2,7 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/session";
 import { redirect } from "next/navigation";
+import PaymentProofForm from "./PaymentProofForm";
 
 const rupiah=(n:number)=>"Rp "+Number(n).toLocaleString("id-ID");
 export default async function AccountPage({searchParams}:{searchParams:Promise<{created?:string}>}) {
