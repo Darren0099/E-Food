@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
   const ids = [...normalized.keys()];
   const products = await db`SELECT id, name, price_idr FROM public.products WHERE id = ANY(${ids}) AND active = true`;
   if (products.length !== ids.length) return NextResponse.json({ error: "Ada menu yang sudah tidak tersedia." }, { status: 400 });
-  const lines = products.map((p: {id:string;name:string;price_idr:number}) => ({ id:p.id, name:p.name, price:Number(p.price_idr), quantity:normalized.get(p.id)! }));
+  const lines = products.map((p: Record<string, any>) => ({ id:p.id, name:p.name, price:Number(p.price_idr), quantity:normalized.get(p.id)! }));
   const subtotal = lines.reduce((sum, line) => sum + line.price * line.quantity, 0);
   const orderNumber = `EF-${Date.now().toString(36).toUpperCase()}`;
   const payload = JSON.stringify(lines);
