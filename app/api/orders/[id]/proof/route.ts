@@ -20,6 +20,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
   }
   const orders = await db`SELECT id,total_idr FROM public.orders WHERE id=${id} AND customer_id=${user.id} AND payment_status IN ('unpaid','rejected') LIMIT 1`;
   if (!orders.length) return NextResponse.json({ error: "Pesanan tidak ditemukan atau sudah dikonfirmasi." }, { status: 404 });
+  if (Math.round(amount) !== Number(orders[0].total_idr)) return NextResponse.json({ error: "Nominal transfer harus sama dengan total pesanan." }, { status: 400 });
   const key = `payment-proofs/${user.id}/${id}/${crypto.randomUUID()}`;
   await s3.send(new PutObjectCommand({ Bucket: bucket, Key: key, Body: Buffer.from(await file.arrayBuffer()), ContentType: file.type }));
   await db`INSERT INTO public.payment_confirmations (order_id,customer_id,transfer_amount_idr,sender_name,transfer_reference,proof_url) VALUES (${id},${user.id},${Math.round(amount)},${senderName},${reference || null},${key})`;
